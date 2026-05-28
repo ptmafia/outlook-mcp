@@ -9,10 +9,10 @@ async function handleListChats(args) {
 
   try {
     const accessToken = await ensureAuthenticated();
+    // Note: /me/chats does not support $orderby. Default order is by latest activity.
     const res = await callGraphAPI(accessToken, 'GET', 'me/chats', null, {
       $top: Math.min(count, 50),
-      $expand: 'members',
-      $orderby: 'lastUpdatedDateTime desc'
+      $expand: 'members'
     });
 
     const chats = res.value || [];
