@@ -28,20 +28,9 @@ const teamsTools = [
     },
     handler: handleListChannels
   },
-  {
-    name: 'list-channel-messages',
-    description: 'Lists recent messages in a Teams channel.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        teamId: { type: 'string', description: 'Team ID.' },
-        channelId: { type: 'string', description: 'Channel ID from list-channels.' },
-        count: { type: 'number', description: 'Number of messages (default 20, max 50).' }
-      },
-      required: ['teamId', 'channelId']
-    },
-    handler: handleListChannelMessages
-  },
+  // list-channel-messages disabled: requires ChannelMessage.Read.All scope
+  // (not granted to keep admin consent footprint minimal — user mostly uses chats/meeting chats).
+  // To enable: grant ChannelMessage.Read.All in Azure and add this tool back to the array.
   {
     name: 'send-channel-message',
     description: 'Posts a message to a Teams channel. Body auto-detects HTML vs plain text unless isHtml is set.',
